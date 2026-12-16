@@ -1,0 +1,1 @@
+homeassistant_stack_dir: "{{ pi_config_dir }}/homeassistant"

@@ -1,0 +1,13 @@
+name: homeassistant
+
+services:
+  homeassistant:
+    container_name: homeassistant
+    image: ghcr.io/home-assistant/home-assistant:stable
+    privileged: true
+    network_mode: host
+    environment:
+      TZ: "{{ homeassistant_timezone }}"
+    volumes:
+      - "{{ homeassistant_config_dir }}:/config"
+    restart: always

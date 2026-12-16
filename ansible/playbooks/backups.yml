@@ -1,7 +1,7 @@
 ---
 - import_playbook: stage_ssh_key.yml
 
-- name: Configure Offsite Backups for Immich
+- name: Configure Offsite Backups for Home Server Data
   hosts: raspberry
   become: yes
   vars:

@@ -7,4 +7,6 @@
 
 # 2. Application Layer
 - import_playbook: playbooks/immich.yml
+- import_playbook: playbooks/backups.yml
+- import_playbook: playbooks/homeassistant.yml
 - import_playbook: playbooks/monitoring.yml
