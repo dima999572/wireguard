@@ -1,5 +1,8 @@
 pi_config_dir: "/opt/homeserver"
 
+homeassistant_config_dir: "/home/noname/homeassistant/config"
+homeassistant_timezone: "Europe/Warsaw"
+
 vpn_server_port: 51820
 vpn_server_interface: "ens0"
 vpn_server_internal_ip: "10.0.0.1/24"

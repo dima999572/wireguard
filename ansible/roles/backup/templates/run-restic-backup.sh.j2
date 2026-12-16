@@ -1,5 +1,7 @@
 #!/bin/bash
 # Environment variables for Restic and B2
+set -e
+
 export AWS_ACCESS_KEY_ID='{{ b2_key_id }}'
 export AWS_SECRET_ACCESS_KEY='{{ b2_key_secret }}'
 export RESTIC_REPOSITORY='s3:s3.eu-central-003.backblazeb2.com/{{ b2_bucket_name }}/immich-repo'
@@ -15,9 +17,9 @@ echo "Starting backup at $(date)"
 restic snapshots > /dev/null 2>&1 || restic init
 
 # 2. Run the backup
-# We backup /srv/immich which contains library/ and backups/ (the DB)
+# Back up Immich data and the Home Assistant configuration/state.
 # We use nice/ionice to protect Pi performance
-nice -n 19 ionice -c 3 restic backup /srv/immich \
+nice -n 19 ionice -c 3 restic backup /srv/immich {{ homeassistant_config_dir }} \
     --host pi-5-immich \
     --exclude "/srv/immich/library/thumbs" \
     --exclude "/srv/immich/library/encoded-video" \

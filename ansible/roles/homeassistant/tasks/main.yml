@@ -1,0 +1,50 @@
+---
+- name: Create Home Assistant stack directory
+  ansible.builtin.file:
+    path: "{{ homeassistant_stack_dir }}"
+    state: directory
+    owner: root
+    group: root
+    mode: '0755'
+
+- name: Render Home Assistant Docker Compose file
+  ansible.builtin.template:
+    src: docker-compose.yml.j2
+    dest: "{{ homeassistant_stack_dir }}/docker-compose.yml"
+    owner: root
+    group: root
+    mode: '0644'
+
+- name: Verify Docker Compose v2 is available
+  ansible.builtin.command:
+    argv:
+      - docker
+      - compose
+      - version
+  changed_when: false
+
+- name: Inspect the existing Home Assistant container
+  ansible.builtin.command:
+    argv:
+      - docker
+      - inspect
+      - homeassistant
+  register: homeassistant_existing
+  changed_when: false
+  failed_when: false
+
+- name: Remove the unmanaged Home Assistant container before Compose adoption
+  ansible.builtin.command:
+    argv:
+      - docker
+      - rm
+      - --force
+      - homeassistant
+  when:
+    - homeassistant_existing.rc == 0
+    - "'com.docker.compose.project' not in ((homeassistant_existing.stdout | from_json | first).Config.Labels | default({}))"
+
+- name: Deploy Home Assistant with Docker Compose
+  community.docker.docker_compose_v2:
+    project_src: "{{ homeassistant_stack_dir }}"
+    state: present

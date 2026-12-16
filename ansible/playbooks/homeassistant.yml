@@ -1,0 +1,8 @@
+---
+- import_playbook: stage_ssh_key.yml
+
+- name: Configure Home Assistant
+  hosts: raspberry
+  become: yes
+  roles:
+    - homeassistant
