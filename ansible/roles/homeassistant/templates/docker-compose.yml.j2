@@ -11,3 +11,23 @@ services:
     volumes:
       - "{{ homeassistant_config_dir }}:/config"
     restart: always
+
+  hyperhdr:
+    container_name: hyperhdr
+    image: "{{ hyperhdr_image }}"
+    network_mode: host
+    command:
+      - hyperhdr
+      - --userdata
+      - /root/.hyperhdr
+    environment:
+      TZ: "{{ homeassistant_timezone }}"
+    group_add:
+      - video
+    devices:
+{% for device in hyperhdr_video_devices %}
+      - "{{ device }}"
+{% endfor %}
+    volumes:
+      - "{{ hyperhdr_config_dir }}:/root/.hyperhdr"
+    restart: always

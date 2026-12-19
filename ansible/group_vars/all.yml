@@ -3,6 +3,13 @@ pi_config_dir: "/opt/homeserver"
 homeassistant_config_dir: "/home/noname/homeassistant/config"
 homeassistant_timezone: "Europe/Warsaw"
 
+hyperhdr_config_dir: "/home/noname/hyperhdr/config"
+# Persistent V4L2 by-id paths for the Ugreen CM629 (Macrosilicon). Mapping
+# them to /dev/video0 and /dev/video1 keeps device numbers stable across reboots.
+hyperhdr_video_devices:
+  - "/dev/v4l/by-id/usb-MACROSILICON_UGREEN_15389_20210621-video-index0:/dev/video0"
+  - "/dev/v4l/by-id/usb-MACROSILICON_UGREEN_15389_20210621-video-index1:/dev/video1"
+
 vpn_server_port: 51820
 vpn_server_interface: "ens0"
 vpn_server_internal_ip: "10.0.0.1/24"

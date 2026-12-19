@@ -1,1 +1,2 @@
 homeassistant_stack_dir: "{{ pi_config_dir }}/homeassistant"
+hyperhdr_image: "gpregger/hyperhdr:arm_stable"

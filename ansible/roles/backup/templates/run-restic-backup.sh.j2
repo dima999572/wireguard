@@ -17,9 +17,9 @@ echo "Starting backup at $(date)"
 restic snapshots > /dev/null 2>&1 || restic init
 
 # 2. Run the backup
-# Back up Immich data and the Home Assistant configuration/state.
+# Back up Immich data, Home Assistant, and HyperHDR configuration/state.
 # We use nice/ionice to protect Pi performance
-nice -n 19 ionice -c 3 restic backup /srv/immich {{ homeassistant_config_dir }} \
+nice -n 19 ionice -c 3 restic backup /srv/immich {{ homeassistant_config_dir }} {{ hyperhdr_config_dir }} \
     --host pi-5-immich \
     --exclude "/srv/immich/library/thumbs" \
     --exclude "/srv/immich/library/encoded-video" \

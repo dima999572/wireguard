@@ -7,6 +7,14 @@
     group: root
     mode: '0755'
 
+- name: Create HyperHDR config directory
+  ansible.builtin.file:
+    path: "{{ hyperhdr_config_dir }}"
+    state: directory
+    owner: root
+    group: root
+    mode: '0755'
+
 - name: Render Home Assistant Docker Compose file
   ansible.builtin.template:
     src: docker-compose.yml.j2
